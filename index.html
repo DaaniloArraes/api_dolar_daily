@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cotação do Dólar - AwesomeAPI</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #0d6efd, #00bcd4);
+      color: #fff;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background-color: rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      padding: 30px 40px;
+      text-align: center;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+      max-width: 350px;
+      width: 100%;
+    }
+    h1 {
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+    .valor {
+      font-size: 2em;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+    p {
+      margin: 8px 0;
+      font-size: 16px;
+    }
+    button {
+      background-color: #fff;
+      color: #0d6efd;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 20px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background-color: #e3f2fd;
+    }
+    footer {
+      position: absolute;
+      bottom: 10px;
+      font-size: 12px;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>💵 Cotação do Dólar</h1>
+    <div id="cotacao">
+      <p class="valor" id="valor">R$ --,--</p>
+      <p><strong>Máximo do dia:</strong> <span id="maximo">--</span></p>
+      <p><strong>Mínimo do dia:</strong> <span id="minimo">--</span></p>
+    </div>
+    <button id="atualizar">Atualizar</button>
+  </div>
+  <footer>Fonte: AwesomeAPI by Danilo Arraes</footer>
+  <script>
+    async function carregarCotacao() {
+      try {
+        const resposta = await fetch('https://economia.awesomeapi.com.br/json/last/USD-BRL');
+        const dados = await resposta.json();
+        const dolar = dados.USDBRL;
+        document.getElementById('valor').textContent = `R$ ${parseFloat(dolar.bid).toFixed(2)}`;
+        document.getElementById('maximo').textContent = `R$ ${parseFloat(dolar.high).toFixed(2)}`;
+        document.getElementById('minimo').textContent = `R$ ${parseFloat(dolar.low).toFixed(2)}`;
+      } catch (erro) {
+        console.error("Erro ao buscar cotação:", erro);
+        document.getElementById('valor').textContent = "Erro ao carregar";
+      }
+    }
+    document.getElementById('atualizar').addEventListener('click', carregarCotacao);
+    carregarCotacao();
+  </script>
+</body>
+</html>
